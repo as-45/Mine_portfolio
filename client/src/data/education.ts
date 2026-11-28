@@ -15,7 +15,6 @@ export const education: Education[] = [
     degree: 'B.Tech in Computer Science and Engineering',
     when: 'Aug 2023 — Jun 2027',
     place: 'Bangalore',
-    score: 'CGPA 7.2 / 10',
     note: 'Elective track: Systems Core & Design',
   },
   {
