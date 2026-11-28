@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+
+/* dark: classes apply when <html> has the "dark" class */
+@custom-variant dark (&:where(.dark, .dark *));
+html {
+  scroll-behavior: smooth;
+}
+
+/* Our own colours, usable as bg-cream, text-ink, text-accent, etc. */
+@theme {
+  --color-cream: #faf6ee;
+  --color-ink: #2b2b2b;
+  --color-night: #1c1a17;
+  --color-mist: #ede6da;
+  --color-accent: #1f6f78; /* deep teal (light mode) */
+  --color-accent-soft: #7cc6c4; /* light teal (dark mode) */
+  --font-display: 'Space Grotesk Variable', sans-serif; /* headings, name */
+  --font-script: 'Tangerine', cursive; /* handwriting style, for the name */
+  --font-comic: 'Comic Sans MS', 'Comic Neue', cursive; /* name font */
+  --font-sans: 'Inter Variable', sans-serif; /* all normal text */
+  --color-gold: #c9a227; /* gold (light mode) */
+  --color-gold-soft: #f2d06b; /* bright gold (dark mode) */
+}
+
+
+/* Sparkles: grow, spin a little and fade, again and again */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(90deg);
+  }
+}
+.sparkle {
+  opacity: 0;
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* Hero: the "Scroll ↓" arrow gently bobs */
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+.scroll-hint {
+  animation: scroll-hint 1.6s ease-in-out infinite;
+}
+
+/* ---------- Robot next to the logo ---------- */
+
+/* Tap: the robot jumps up and lands with a small squash */
+@keyframes bot-jump {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-8px) rotate(-6deg); }
+  55% { transform: translateY(0) rotate(4deg); }
+  70% { transform: translateY(0) scale(1.08, 0.92); }
+  100% { transform: translateY(0); }
+}
+/* Tap: the right arm waves up and down */
+@keyframes bot-wave {
+  0%, 100% { transform: rotate(0deg); }
+  20%, 60% { transform: rotate(-150deg); }
+  40%, 80% { transform: rotate(-100deg); }
+}
+/* Tap: the antenna bulb flashes gold */
+@keyframes bot-bulb {
+  0%, 100% { fill: var(--color-gold); }
+  50% { fill: var(--color-gold-soft); r: 3.5px; }
+}
+/* Always: blink every 4 seconds */
+@keyframes bot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+/* Bubble pops in */
+@keyframes bot-bubble {
+  from { opacity: 0; transform: translateY(-4px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bot-jump { animation: bot-jump 0.7s ease-out; transform-origin: 50% 100%; }
+.bot-wave { animation: bot-wave 1s ease-in-out; transform-origin: 0 0; }
+.bot-bulb { animation: bot-bulb 1s ease-in-out; }
+.bot-blink { animation: bot-blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+.bot-bubble { animation: bot-bubble 0.2s ease-out; transform-origin: top left; }
+
+/* People who turn off animations in their system settings get a still robot */
+@media (prefers-reduced-motion: reduce) {
+  .bot-jump, .bot-wave, .bot-bulb, .bot-blink, .bot-bubble { animation: none; }
+}
