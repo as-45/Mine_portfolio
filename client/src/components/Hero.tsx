@@ -24,7 +24,7 @@ export default function Hero() {
 
         {/* Short line on what I work on */}
         <p className="mt-3 max-w-lg leading-relaxed text-ink/65 dark:text-mist/65">
-          I build backend systems and AI agents — APIs, databases, and LLM-powered tools that actually ship.
+          I build Fullstack systems and AI agents — APIs, databases, and LLM-powered tools that actually ship.
         </p>
 
         {/* Actions */}

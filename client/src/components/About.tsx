@@ -20,7 +20,7 @@ export default function About() {
           {/* Paragraph */}
           <p className="mt-6 text-lg leading-relaxed text-ink/80 dark:text-mist/80">
             I'm a Computer Science student passionate about{' '}
-            <b className="font-semibold text-ink dark:text-mist">backend engineering</b>,{' '}
+            <b className="font-semibold text-ink dark:text-mist">Fullstack engineering</b>,{' '}
             <b className="font-semibold text-ink dark:text-mist">system design</b>, and{' '}
             <b className="font-semibold text-ink dark:text-mist">Generative AI</b>. I enjoy exploring how things work
             under the hood, building scalable applications, and experimenting with new technologies.
