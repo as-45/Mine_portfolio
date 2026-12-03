@@ -99,3 +99,28 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .bot-jump, .bot-wave, .bot-bulb, .bot-blink, .bot-bubble { animation: none; }
 }
+
+
+/* ---------- Glow that follows the mouse ---------- */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  border-radius: 9999px;
+  pointer-events: none; /* clicks pass straight through it */
+  z-index: 40; /* above the page, below the navbar (z-50) */
+  opacity: 0; /* hidden until the mouse moves */
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle, rgb(201 162 39 / 0.16), transparent 65%); /* gold */
+}
+.dark .cursor-glow {
+  background: radial-gradient(circle, rgb(242 208 107 / 0.12), transparent 65%); /* bright gold */
+}
+/* No glow on touch screens */
+@media (hover: none) {
+  .cursor-glow {
+    display: none;
+  }
+}
